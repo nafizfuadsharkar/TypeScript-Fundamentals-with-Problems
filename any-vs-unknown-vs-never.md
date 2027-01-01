@@ -15,7 +15,7 @@ value.toFixed(); // TypeScript allows this, but it fails at runtime
 
 The  `unknown` can hold a value of any type, but in TypeScript, we need to narrow or check the type of unknown to use it. This provides a safer environment for data being sent from APIs, user input or other untrusted sources.
 
-Unlike other types, `unknown` type safety is enforced, and potentially unsafe operations are not allowed until the type of the value is checked. So, unknown is preferred when dealing with values that don't have a known type.
+Unlike `any`, `unknown` type safety is enforced, and potentially unsafe operations are not allowed until the type of the value is checked. So, unknown is preferred when dealing with values that don't have a known type.
 
 ```ts
 let input: unknown = "hello";

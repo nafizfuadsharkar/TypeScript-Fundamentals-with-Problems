@@ -7,10 +7,7 @@ They tend to resemble each other, but they have different capabilities and exten
 
 ## Detailed Explanation
 
-An `interface` is mainly used to describe object shapes and class
-contracts. Interfaces can be extended using `extends`, and they support
-declaration merging: when an interface name is used more than once, TypeScript
-combines its members.
+The primary use of an `interface` is to specify the shape of an object and its class contract. Interfaces can be extended with extends, and they are allowed to be declared multiple times, meaning that the members of the interfaces are merged.
 
 ```ts
 interface User {
@@ -36,18 +33,12 @@ type Admin = User & { role: "admin" };
 
 Both forms are used to describe object types and can be extended in various
 ways. An interface can extend another interface, and a type alias can
-combine types using an intersection (`&`). A type alias cannot be
-reopened using declaration merging.
+combine types using an intersection (`&`). Declaration merging is not available to re-open a type alias.
 
 ## When to Choose Each
 
-Choose an interface when describing an object or class contract that may
-be extended, particularly in public APIs. Choose a type alias
-when using unions, tuples, mapped types or other type operators.
-If the shape of the object is simple, either will work;
-consistency within a project is also important.
+In defining object or class contracts that can be extended, select an interface. Use a type alias when using unions, tuples, mapped types or other type operators. Either will do if the shape of the object is simple, but it is also important that it is consistent for the project.
 
 ## Conclusion
 
-Neither choice is the “best” for everyone. Use interfaces for extensible object contracts and type aliases for flexible type compositions, and
-follow your team's rules.
+Both options are not the optimum for all. Apply interfaces to extendable object contracts and type aliases to flexible type compositions, and adhere to your team's rules.
